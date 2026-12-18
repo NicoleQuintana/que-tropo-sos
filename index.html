@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué tropo sos?</title>
+<meta name="claude:search" content="Test de personalidad de ocho preguntas que te dice qué tropo de fanfic sos. Tiene la estética de un archivo de fanfics: barra bordó, tags en recuadros y el resultado presentado como la ficha de un fic, con rating, advertencias y un meme. Es un quiz para jugar en grupo desde el celular.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16120f);--ink:light-dark(#2a2a2a,#ece6e0);--mut:light-dark(#666,#a9a097);--red:#900;--line:light-dark(#ccc,#4a3f38);--box:light-dark(#f4f4f4,#231c18);--tag:light-dark(#ddd,#3a302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Lucida Grande","Lucida Sans Unicode",Verdana,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.1}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;border-bottom:4px solid #600}
+header div{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+header b{font-family:Georgia,serif;font-size:22px;font-weight:400}
+header span{font-size:13px;opacity:.85}
+nav{background:light-dark(#ddd,#2b231e);border-bottom:1px solid var(--line);font-size:13px}
+nav div{max-width:760px;margin:0 auto;padding:6px 16px;color:var(--mut)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+</style>
+<header><div><b>AO3</b><span>Archivo de Nuestros Tropos · edición Navidad</span></div></header>
+<nav><div>Navidad en familia › Tests › ¿Qué tropo sos?</div></nav>
+
+<style>
+.card{border:1px solid var(--line);background:var(--box);padding:18px;margin-top:8px}
+.card h1{font-size:38px;color:var(--red);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 18px}
+label{display:block;font-size:14px;margin-bottom:6px}
+input[type=text]{width:100%;font-size:17px;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{display:inline-block;margin-top:14px;min-height:44px;padding:10px 20px;border:1px solid #600;background:var(--red);color:#fff;cursor:pointer;border-radius:3px}
+.btn.alt{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid #f0a;outline-offset:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.tags li{background:var(--tag);padding:2px 8px;font-size:13px;border-radius:3px}
+.tags .warn{background:var(--red);color:#fff}
+</style>
+<section id="start" class="card">
+  <h1>¿Qué tropo sos?</h1>
+  <p class="lead">Ocho preguntas, cero vergüenza. Al final te sale tu tropo como la ficha de un fic. Leelo en voz alta.</p>
+  <form id="f">
+    <label for="name">Tu nombre (o tu alias de autor)</label>
+    <input id="name" type="text" autocomplete="off" maxlength="30" placeholder="Ej: Nico" required>
+    <button class="btn" type="submit">Empezar el capítulo 1</button>
+  </form>
+  <ul class="tags"><li class="warn">Creator Chose Not To Use Archive Warnings</li><li>Rating: General Audiences (apto para la mesa de Navidad)</li><li>No beta, we die like men</li></ul>
+</section>
+
+<style>
+#quiz[hidden],#res[hidden],#start[hidden]{display:none}
+.chap{font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+.bar{height:6px;background:var(--tag);margin:8px 0 16px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+#q{font-size:clamp(24px,5vw,32px);margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:52px;padding:12px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:3px;font-size:16px;display:flex;gap:10px}
+.opt b{color:var(--red);font-family:Georgia,serif}
+.opt:hover{border-color:var(--red)}
+</style>
+<section id="quiz" class="card" hidden>
+  <div class="chap"><span id="cn">Capítulo 1 de 8</span><span id="who"></span></div>
+  <div class="bar"><i id="pb" style="width:0"></i></div>
+  <h2 id="q"></h2>
+  <div class="opts" id="opts"></div>
+</section>
+
+<style>
+.work h1{font-size:clamp(28px,6vw,40px);color:var(--red);margin:0}
+.by{color:var(--mut);margin:4px 0 14px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;border:1px solid var(--line);background:var(--bg);padding:12px;margin:0 0 16px;font-size:14px}
+dt{font-weight:bold;text-align:right}
+dd{margin:0;display:flex;flex-wrap:wrap;gap:4px}
+dd span{background:var(--tag);padding:1px 7px;border-radius:3px}
+dd span.w{background:var(--red);color:#fff}
+.meme{position:relative;background:#111;border:4px solid #000;max-width:440px;margin:0 auto 16px;aspect-ratio:1/1;overflow:hidden}
+.meme span{position:absolute;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.meme .e1{font-size:clamp(120px,42vw,190px);left:50%;top:52%;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}.meme .e2{font-size:clamp(54px,17vw,80px);right:9%;top:20%;transform:rotate(12deg)}
+.meme p{position:absolute;left:0;right:0;margin:0;padding:8px 10px;text-align:center;font:900 clamp(20px,6vw,30px)/1.05 Impact,"Anton","Arial Black",sans-serif;color:#fff;text-transform:uppercase;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000}
+.meme .t{top:0}.meme .b{bottom:0}.meme.top .b{bottom:auto;top:clamp(34px,10vw,46px)}.meme.top .e1{top:62%}.meme.top .e2{top:34%}
+.sum h3{font-size:18px;margin:0 0 6px}
+.sum blockquote{margin:0 0 16px;padding:0 0 0 14px;border-left:3px solid var(--red)}
+.kudos{color:var(--mut);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{margin-top:6px}
+</style>
+<section id="res" class="card work" hidden>
+  <h1 id="rt"></h1>
+  <p class="by" id="rby"></p>
+  <dl>
+    <dt>Rating:</dt><dd><span id="rr"></span></dd>
+    <dt>Advertencias:</dt><dd id="rw"></dd>
+    <dt>Fandom:</dt><dd><span>Navidad en familia (2026)</span></dd>
+    <dt>Tropo:</dt><dd><span class="w" id="rtr"></span></dd>
+    <dt>Tags:</dt><dd id="rtg"></dd>
+    <dt>Palabras:</dt><dd><span id="rwords"></span></dd>
+  </dl>
+  <div class="meme" id="meme"></div>
+  <div class="sum"><h3>Resumen:</h3><blockquote id="rs"></blockquote></div>
+  <p class="kudos" id="kd"></p>
+  <div class="row">
+    <button class="btn" id="kudo" type="button">Dejar kudos ❤</button>
+    <button class="btn alt" id="copy" type="button">Copiar mi resultado</button>
+    <button class="btn alt" id="again" type="button">Hacerlo de nuevo</button>
+  </div>
+</section>
+
+<script>
+{
+const T={
+ slow:{n:"Slow burn",r:"Apto para todo público (porque no pasa nada en 40 capítulos)",w:["Paciencia requerida","Capítulo final sin fecha"],g:["Muy, muy lento","Mutual pining","El beso llega en el cap. 87"],s:"Sentís todo, no decís nada y dejás que pasen tres temporadas. Tu historia de amor tiene más actualizaciones canceladas que cenas con amigos. Cuando por fin pasa algo, el fandom entero llora. Valió la pena. Creemos.",mt:"Cap. 47",mb:"Todavía no se tocaron la mano",
+  bg:"#7fb069",em:["🐌","💕"]},
+ fake:{n:"Fake relationship",r:"Teen and up (por las fotos de Instagram)",w:["Mentiras piadosas","Sentimientos reales no planificados"],g:["Fingir ser pareja","Oops, me enamoré","Solo para la cena de Navidad"],s:"Arrancás fingiendo por una buena causa: la tía, la ex, la herencia. Tenés reglas claras: nada de sentimientos. Para el capítulo 12 ya rompiste todas. Nadie te cree que era falso. Vos tampoco.",mt:"Es solo de mentira",mb:"Yo, en el cap. 12:",top:1,
+  bg:"#f4a261",em:["🤳","😬"]},
+ real:{n:"Modern royalty",r:"General (con protocolo)",w:["Exceso de títulos nobiliarios","Escándalos en la prensa"],g:["Princesa x plebeya","Me escapo del palacio","Coronación con drama"],s:"Tenés porte, exigencias y un mayordomo imaginario. Te comportás como heredera al trono aunque vivas en un monoambiente. Tu romance siempre incluye un baile de gala, un escándalo y alguien que no sabe qué cubierto usar.",mt:"No soy exigente",mb:"Solo quiero mi corona",
+  bg:"#5e2a84",em:["👑","💅"]},
+ grumpy:{n:"Grumpy x sunshine",r:"Teen and up (por los gruñidos)",w:["Cara de pocos amigos","Exceso de buena onda ajena"],g:["Gruñona x solcito","Solo sonríe para vos","Who did this to you"],s:"Tenés cara de culo de lunes a domingo, pero hay una persona que te derrite. Contestás con monosílabos, dejás en visto y odiás la Navidad. Excepto cuando esa persona te pone un gorrito de Papá Noel. Ahí, todo bien.",mt:"Odio a todo el mundo",mb:"Menos a vos. Callate.",
+  bg:"#8ecae6",em:["😾","🌞"]},
+ enemies:{n:"Enemies to lovers",r:"Mature (por la tensión)",w:["Discusiones acaloradas","Miradas que matan (y después no)"],g:["Te odio. Te amo. Te odio.","Rivales del trabajo","Me sacás de quicio"],s:"Tenés una némesis y le dedicás más energía que a tu propia vida. Cada discusión es un deporte olímpico. Todos alrededor ya se dieron cuenta. Vos, no. Spoiler: no es odio.",mt:"Te odio",mb:"Te odio (con amor)",
+  bg:"#b23a48",em:["😤","💘"]},
+ friends:{n:"Friends to lovers",r:"General (y muy tierno)",w:["Amistad de toda la vida en riesgo","Todos lo sabían menos ustedes"],g:["Idiots in love","Mejores amigas desde el jardín","¿Y si arruinamos la amistad?"],s:"Conocés a esa persona desde siempre: sabés cómo toma el café y qué pide en el delivery. Un día te mira distinto y se te cae el mundo. Tus amigos llevan años haciendo apuestas sobre ustedes. Alguien acaba de ganar plata.",mt:"Somos solo amigos",mb:"Todos los demás:",top:1,
+  bg:"#2a9d8f",em:["🙄","☕"]},
+ cama:{n:"Only one bed",r:"Teen and up (no pasa nada, lo juramos)",w:["Una sola frazada","Nadie durmió"],g:["Only one bed","Error en la reserva","Yo duermo en el piso (no durmió en el piso)"],s:"Siempre terminás en la situación más incómoda posible: un hotel lleno, una tormenta, una casa de campo con una sola habitación. Decís que no pasa nada. Ponen una almohada en el medio. La almohada amanece en el piso.",mt:"Hay una sola cama",mb:"Bueno, qué tanto puede pasar",
+  bg:"#3d405b",em:["🛏️","👀"]},
+ almas:{n:"Soulmates",r:"General (escrito en las estrellas)",w:["Destino inevitable","Hilo rojo enredado"],g:["Soulmate AU","Hilo rojo del destino","Te conocía de otra vida"],s:"Creés en el destino, el hilo rojo y las señales del universo. Cuando agarrás el celu para escribirle a alguien, justo te está escribiendo. No es casualidad: es canon. Tu historia ya estaba escrita antes de que llegaras.",mt:'Le iba a escribir y...',mb:"Me escribió primero",
+  bg:"#1d3557",em:["📱","✨"]},
+ matri:{n:"Marriage of convenience",r:"Teen and up (por la letra chica)",w:["Contrato prenupcial","Sentimientos no incluidos en el contrato"],g:["Marriage of convenience","Es por los papeles","Cláusula 7: no enamorarse"],s:"Sos práctica: el amor está sobrevalorado, lo importante es la estabilidad y el descuento. Firmás cualquier cosa si el trato es bueno. El problema es que el contrato no tenía cláusula para lo que estás sintiendo ahora.",mt:"Es solo un trato",mb:"Cláusula 7: no enamorarse",
+  bg:"#e9edc9",em:["💍","📝"]},
+ omega:{n:"Omegaverse",r:"Ver PowerPoint 2025",w:["Ya lo expliqué el año pasado","No pienso explicarlo de nuevo"],g:["Omegaverse","Instintos a flor de piel","Territorial pero tierna"],s:"Sos puro instinto: marcás territorio en el mejor sillón, defendés a tu gente como si fuera tu familia elegida y te dan ganas de vivir como tu gato. ¿Querés saber qué es el Omegaverse? Excelente pregunta. Ver PowerPoint 2025. Siguiente diapositiva.",mt:"¿Qué es el Omegaverse?",mb:"Ver PowerPoint 2025",
+  bg:"#22223b",em:["🐺","🌕"]}
+};
+const E={slow:"amor a fuego lento",fake:"noviazgo de mentira",real:"realeza moderna",grumpy:"la gruñona y el solcito",enemies:"de enemigos a amantes",friends:"de amigos a amantes",cama:"solo hay una cama",almas:"almas gemelas",matri:"matrimonio por conveniencia",omega:"ver PowerPoint 2025"};
+const Q=[
+ ["Te cancelan un plan a último momento. ¿Qué hacés?",[["Te ponés contenta y te quedás en casa.","grumpy"],["Te ofendés y le guardás rencor para siempre.","enemies"],["Le escribís \u201cno pasa nada\u201d, pero pasa.","slow"],["Le decís \u201cbueno, vení vos a casa\u201d.","cama"]]],
+ ["En la cena familiar te preguntan: \u201c¿y para cuándo el novio o la novia?\u201d",[["Le mostrás la foto de cualquier contacto y decís \u201ceste\u201d.","fake"],["\u201cEl amor está sobrevalorado, lo importante es la estabilidad.\u201d","matri"],["Sonreís misteriosamente y mirás por la ventana.","almas"],["Mirás de reojo a esa persona que conocés de toda la vida, sentada al lado tuyo.","friends"]]],
+ ["Ganás la lotería. ¿Qué es lo primero que hacés?",[["Organizás una fiesta de gala, con código de vestimenta y todo.","real"],["Te comprás una casa enorme en el medio del bosque, y te llevás solo a tu gente.","omega"],["No tocás nada y lo pensás durante tres años.","slow"],["Pasás por el trabajo solo para que te vea esa persona que no soportás.","enemies"]]],
+ ["Llegás al hotel y hay un problema con tu reserva.",[["\u201cBueno, compartimos la habitación, ¿qué tanto puede pasar?\u201d","cama"],["Pedís hablar con el gerente, con cara de pocos amigos.","grumpy"],["Insinuás que sos alguien muy importante, a ver si te dan la suite.","real"],["Aceptás cualquier cosa, mientras te hagan descuento.","matri"]]],
+ ["Te llega un mensaje de un número desconocido: \u201csé quién sos\u201d.",[["Le contestás haciéndote pasar por otra persona.","fake"],["Sentís que ya sabías que te iba a escribir.","almas"],["Se lo reenviás a tu amistad de toda la vida: \u201c¿vos qué decís?\u201d","friends"],["Le contestás seco \u201c¿y?\u201d y lo dejás en visto.","grumpy"]]],
+ ["Lunes a la mañana, suena la alarma.",[["Te gustaría despertarte en la vida de tu gato.","omega"],["La posponés diez veces, total, ya vas a llegar.","slow"],["Te levantás pensando cómo ganarle hoy a esa persona del trabajo.","enemies"],["Te quedás esperando que alguien te traiga el desayuno a la cama.","real"]]],
+ ["Se corta la luz en pleno verano.",[["Todos a la única pieza con ventilador, y a compartir el colchón.","cama"],["Subís una historia como si estuvieras de vacaciones en un lugar divino.","fake"],["Hacés un trato con el vecino que tiene generador, lo que pida.","matri"],["Agarrás el celu para escribirle a alguien, y justo te está escribiendo a vos.","almas"]]],
+ ["Es Navidad y te toca presentar un PowerPoint.",[["Lo armás con esa persona que te conoce más que nadie.","friends"],["Llegás primero y te adueñás del mejor sillón, porque es tu territorio.","omega"],["Lo empezás una semana antes, ¿qué apuro hay?","slow"],["Te sentás al fondo, con cara de \u201cno me miren\u201d.","grumpy"]]]
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={name:"",i:0,picks:[],kudos:0};
+const hot=window.claude?.hot;
+const save=()=>hot?.snapshot(()=>S);
+const show=id=>["start","quiz","res"].forEach(x=>$(x).hidden=x!==id);
+function result(){
+  const sc={};S.picks.forEach((k,i)=>sc[k]=(sc[k]||0)+1+i/100);
+  return Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];
+}
+function render(){
+  if(!S.name){show("start");return}
+  if(S.i<Q.length){
+    show("quiz");
+    const [q,o]=Q[S.i];
+    $("cn").textContent=`Capítulo ${S.i+1} de ${Q.length}`;
+    $("who").textContent=`por ${S.name}`;
+    $("pb").style.width=(S.i/Q.length*100)+"%";
+    $("q").textContent=q;
+    $("opts").innerHTML=o.map((x,j)=>`<button class="opt" type="button" data-k="${x[1]}"><b>${"ABCD"[j]}</b><span>${esc(x[0])}</span></button>`).join("");
+    return;
+  }
+  show("res");
+  const k=result(),t=T[k],n=esc(S.name);
+  $("rt").textContent=`${S.name} y el caos navideño`;
+  $("rby").textContent=`por ${S.name} · Capítulos: 8/8 · Completo`;
+  $("rr").textContent=t.r;
+  $("rw").innerHTML=t.w.map(w=>`<span class="w">${esc(w)}</span>`).join("");
+  $("rtr").textContent=`${t.n} (${E[k]})`;
+  $("rtg").innerHTML=t.g.concat(["Navidad en familia","The author regrets nothing"]).map(g=>`<span>${esc(g)}</span>`).join("");
+  $("rwords").textContent=(2000+S.name.length*1337%97000).toLocaleString("es-AR");
+  $("meme").style.background=t.bg;$("meme").classList.toggle("top",!!t.top);$("meme").innerHTML=`<span class="e1" aria-hidden="true">${t.em[0]}</span><span class="e2" aria-hidden="true">${t.em[1]}</span><p class="t">${esc(t.mt)}</p><p class="b">${esc(t.mb)}</p>`;
+  $("meme").setAttribute("aria-label",`Meme: ${t.mt} / ${t.mb}`);
+  $("rs").textContent=`Sos ${t.n}: ${E[k]}. ${t.s}`;
+  $("kd").textContent=S.kudos?`${S.kudos} kudos de esta mesa navideña`:"Todavía nadie dejó kudos. Sé la primera persona.";
+  void n;
+}
+$("f").addEventListener("submit",e=>{e.preventDefault();const v=$("name").value.trim();if(!v)return;S={name:v,i:0,picks:[],kudos:0};save();render();});
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;S.picks.push(b.dataset.k);S.i++;save();render();window.scrollTo({top:0});});
+$("again").addEventListener("click",()=>{S={name:"",i:0,picks:[],kudos:0};$("name").value="";save();render();});
+$("kudo").addEventListener("click",()=>{S.kudos++;save();render();});
+$("copy").addEventListener("click",async()=>{const t=T[result()];try{await navigator.clipboard.writeText(`${S.name} es ${t.n}. Tags: ${t.g.join(", ")}`);$("copy").textContent="¡Copiado!";}catch(_){$("copy").textContent="No se pudo copiar";}});
+const start=d=>{if(d&&d.name){S=Object.assign(S,d)}render()};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
