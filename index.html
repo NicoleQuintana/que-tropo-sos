@@ -27,7 +27,7 @@ nav div{max-width:760px;margin:0 auto;padding:6px 16px;color:var(--mut)}
 main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
 </style>
 <header><div><b>AO3</b><span>Archivo de Nuestros Tropos · edición Navidad</span></div></header>
-<nav><div>Navidad en familia › Tests › ¿Qué tropo sos?</div></nav>
+<nav><div>TETENTA Y OCHO AÑOO NOOO › Tests › ¿Qué tropo sos?</div></nav>
 
 <style>
 .card{border:1px solid var(--line);background:var(--box);padding:18px;margin-top:8px}
@@ -97,7 +97,7 @@ dd span.w{background:var(--red);color:#fff}
   <dl>
     <dt>Rating:</dt><dd><span id="rr"></span></dd>
     <dt>Advertencias:</dt><dd id="rw"></dd>
-    <dt>Fandom:</dt><dd><span>Navidad en familia (2026)</span></dd>
+    <dt>Fandom:</dt><dd><span>TETENTA Y OCHO AÑOO NOOO (2026)</span></dd>
     <dt>Tropo:</dt><dd><span class="w" id="rtr"></span></dd>
     <dt>Tags:</dt><dd id="rtg"></dd>
     <dt>Palabras:</dt><dd><span id="rwords"></span></dd>
@@ -177,7 +177,7 @@ function render(){
   $("rr").textContent=t.r;
   $("rw").innerHTML=t.w.map(w=>`<span class="w">${esc(w)}</span>`).join("");
   $("rtr").textContent=`${t.n} (${E[k]})`;
-  $("rtg").innerHTML=t.g.concat(["Navidad en familia","The author regrets nothing"]).map(g=>`<span>${esc(g)}</span>`).join("");
+  $("rtg").innerHTML=t.g.concat(["TETENTA Y OCHO AÑOO NOOO","The author regrets nothing"]).map(g=>`<span>${esc(g)}</span>`).join("");
   $("rwords").textContent=(2000+S.name.length*1337%97000).toLocaleString("es-AR");
   $("meme").style.background=t.bg;$("meme").classList.toggle("top",!!t.top);$("meme").innerHTML=`<span class="e1" aria-hidden="true">${t.em[0]}</span><span class="e2" aria-hidden="true">${t.em[1]}</span><p class="t">${esc(t.mt)}</p><p class="b">${esc(t.mb)}</p>`;
   $("meme").setAttribute("aria-label",`Meme: ${t.mt} / ${t.mb}`);
