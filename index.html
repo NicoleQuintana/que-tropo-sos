@@ -63,12 +63,14 @@ input[type=text]{width:100%;font-size:17px;padding:12px;border:1px solid var(--l
 .opt{text-align:left;min-height:52px;padding:12px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:3px;font-size:16px;display:flex;gap:10px}
 .opt b{color:var(--red);font-family:Georgia,serif}
 .opt:hover{border-color:var(--red)}
+.btn[hidden]{display:none}
 </style>
 <section id="quiz" class="card" hidden>
   <div class="chap"><span id="cn">Capítulo 1 de 8</span><span id="who"></span></div>
   <div class="bar"><i id="pb" style="width:0"></i></div>
   <h2 id="q"></h2>
   <div class="opts" id="opts"></div>
+  <button class="btn alt" id="back" type="button">← Pregunta anterior</button>
 </section>
 
 <style>
@@ -164,6 +166,7 @@ function render(){
     $("who").textContent=`por ${S.name}`;
     $("pb").style.width=(S.i/Q.length*100)+"%";
     $("q").textContent=q;
+    $("back").hidden=S.i===0;
     $("opts").innerHTML=o.map((x,j)=>`<button class="opt" type="button" data-k="${x[1]}"><b>${"ABCD"[j]}</b><span>${esc(x[0])}</span></button>`).join("");
     return;
   }
@@ -184,6 +187,7 @@ function render(){
 }
 $("f").addEventListener("submit",e=>{e.preventDefault();const v=$("name").value.trim();if(!v)return;S={name:v,i:0,picks:[],kudos:0};save();render();});
 $("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;S.picks.push(b.dataset.k);S.i++;save();render();window.scrollTo({top:0});});
+$("back").addEventListener("click",()=>{if(S.i>0){S.i--;S.picks.pop();save();render();}});
 $("again").addEventListener("click",()=>{S={name:"",i:0,picks:[],kudos:0};$("name").value="";save();render();});
 $("kudo").addEventListener("click",()=>{S.kudos++;save();render();});
 $("copy").addEventListener("click",async()=>{const t=T[result()];try{await navigator.clipboard.writeText(`${S.name} es ${t.n}. Tags: ${t.g.join(", ")}`);$("copy").textContent="¡Copiado!";}catch(_){$("copy").textContent="No se pudo copiar";}});
